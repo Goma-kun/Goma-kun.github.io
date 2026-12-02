@@ -25,10 +25,10 @@
 <div class="detail-body">
   <div class="wrap">
 
-    <p>最終更新：2026年11月29日</p>
+    <p>最終更新：2026年12月3日</p>
 
     <h2>集めている情報</h2>
-    <p>たべたくんは、利用者を特定する情報を集めていません。記録が開発者に送られることはありません。</p>
+    <p>たべたくんは、利用者を特定する情報を集めていません。下の「外部への通信」に書いた場合を除き、記録が開発者に送られることはありません。</p>
 
     <h2>記録の保存場所</h2>
     <ul>
@@ -37,12 +37,16 @@
     </ul>
 
     <h2>外部への通信</h2>
-    <p>通信するのは、ごはんを登録するときの次の 2 つだけです。</p>
+    <p>通信するのは、次の 3 つの場合だけです。</p>
     <ul>
       <li>バーコードを読んだとき、商品名とカロリーを調べるために、バーコードの番号を開発者のサーバー（ごはん辞書）に送ります。辞書に無い商品は、サーバーが Google の Gemini を使ってネットで調べ、結果を辞書に足します。</li>
       <li>「名前で辞書から探す」を使ったとき、入力した検索の言葉を同じサーバーに送ります。</li>
+      <li>「音声で入力」（iPhone 版・日本語）で「AI で記録に整える」をオンにしているとき、話し終わったあとに、聞き取った文と、登録してあるごはん・薬・ペットの名前を同じサーバーに送ります。サーバーは Google の Gemini を使って、文を項目とメモに整えて返します。サーバーは文を保存しません。声を文字にする処理は iPhone の中で行い、音声はどこにも送りません。最初に使う前に確認し、設定でいつでもオフにできます。オフのときは、iPhone の中だけで読み取ります。</li>
     </ul>
-    <p>どちらも、送るのは商品のバーコード番号か検索の言葉だけです。記録の中身や、利用者を特定する情報は送りません。サーバーは、使いすぎを防ぐために、接続元の IP アドレスを 1 日単位の回数の数え上げにだけ使います。</p>
+    <p>上の 2 つで送るのは、商品のバーコード番号か検索の言葉だけです。3 つめで送るのは、そのとき話した文と登録名だけです。それ以外の記録や、利用者を特定する情報は送りません。サーバーは、使いすぎを防ぐために、接続元の IP アドレスを 1 日単位の回数の数え上げにだけ使います。</p>
+
+    <h2>マイクと音声認識</h2>
+    <p>マイクと音声認識は、「音声で入力」で話した言葉を文字にするために使います（iPhone 版）。音声は保存せず、どこにも送りません。</p>
 
     <h2>カメラ</h2>
     <p>カメラは、パッケージのバーコードと成分表の読み取り、ペットの写真、領収書の撮影に使います（写真を撮って記録に残す機能と、領収書を記録する機能は iPhone 版にあります）。記録に付けた写真、顔写真、領収書の写真は、お使いの iPhone の中だけに保存し、どこにも送りません。領収書の金額と明細の読み取りも、iPhone の中で行います。バーコードと成分表の読み取りに使った映像は保存しません。</p>
@@ -61,11 +65,12 @@
 
     <h2 lang="en">Privacy Policy (English)</h2>
     <div lang="en">
-      <p>Tabetakun does not collect data that identifies you. Your records are never sent to the developer.</p>
+      <p>Tabetakun does not collect data that identifies you. Your records are not sent to the developer, except as described below.</p>
       <ul>
         <li>All records (pet names, foods, amounts, litter box notes, weight, fluids, medication, memos) are stored only on your phone (iPhone or Android).</li>
         <li>If you choose a folder under "Export to files", monthly files are also written to that folder, and nowhere else.</li>
         <li>Network requests happen only when registering a food: the scanned barcode number, or the words you type into "search the dictionary by name", are sent to the developer's server (a shared food dictionary). For products not yet in the dictionary, the server looks them up on the web using Google Gemini and adds the result. No records or identifying information are sent. The server uses the connecting IP address only for per-day rate limiting.</li>
+        <li>Voice input (iPhone, Japanese): speech is turned into text on your iPhone and audio is never sent or stored. Only if you turn on "Tidy up with AI", the transcribed text and the names of your registered foods, medications and pets are sent to the same server after you finish speaking; the server uses Google Gemini to sort the text into fields and a memo, and does not store it. The app asks before first use, and you can turn this off in Settings at any time.</li>
         <li>The camera is used to read barcodes and nutrition labels and, on iPhone, to take photos of your pet and of receipts. Photos you attach to records, profile photos and receipt photos are stored only on your iPhone and are never transmitted. Amounts and line items on receipts are read on your iPhone. Images used for reading barcodes and labels are not stored.</li>
         <li>Android version: the app itself has no camera permission. Barcodes are read on Google's scanner screen; nutrition labels and product names are read, on the device, from a photo you take with your camera app or choose yourself. Photos are not sent anywhere. Barcode and text reading use Google's ML Kit, which may send usage and diagnostic information to Google (such as processing time, error codes, app version, device type and a per-installation identifier). This never includes your photos, the text that was read, or your Tabetakun records. See <a href="https://developers.google.com/ml-kit/terms" target="_blank" rel="noopener noreferrer">Google's terms</a>.</li>
         <li>Tabetakun is a logging tool. It does not provide medical advice or diagnosis.</li>
