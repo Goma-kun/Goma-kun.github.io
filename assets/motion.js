@@ -1,7 +1,30 @@
 // トップページの動き（2026-12-05）
 // 透明な球の中でアイコンが回る／見出しが 1 文字ずつ入る／カードが順に現れて虹色の光が走る／マウスでカードが傾く
 (function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KEY = 'nishira-motion-off', root = document.documentElement;
+  var osReduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var off = false;
+  try { off = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (off) root.classList.add('motion-off');
+  var reduce = osReduce || off;   // 読み込んだ時点で動きを止めているか
+  var resume = null;              // 球の回転を再開する関数
+
+  // ---- フッターの「動きを止める」ボタン（どのページにも出す） ----
+  var fw = document.querySelector('footer .wrap');
+  if (fw && !osReduce) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'motion-toggle';
+    var label = function () { b.textContent = off ? '▶ 動きを戻す' : '⏸ 動きを止める'; b.setAttribute('aria-pressed', off ? 'true' : 'false'); };
+    label();
+    b.addEventListener('click', function () {
+      off = !off;
+      try { off ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
+      root.classList.toggle('motion-off', off);
+      label();
+      if (!off && resume) resume();
+    });
+    fw.appendChild(b);
+  }
 
   // ---- 見出しを 1 文字ずつ ----
   var h1 = document.querySelector('.hero h1');
@@ -45,14 +68,17 @@
     }
     function tick(t) {
       var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+      if (off) { running = false; return; }
       if (!drag) { rotY += vel * dt; vel += (0.35 * (vel < 0 ? -1 : 1) - vel) * dt * 0.8; }
       rotX += (tiltT - rotX) * Math.min(1, dt * 4);
       draw();
       requestAnimationFrame(tick);
     }
     draw();
-    if (!reduce) {
-      requestAnimationFrame(tick);
+    var running = false;
+    resume = function () { if (!running && !osReduce) { running = true; last = 0; requestAnimationFrame(tick); } };
+    if (!osReduce) {
+      if (!off) resume();
       // つかんで回せる
       orb.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, t: e.timeStamp }; orb.setPointerCapture(e.pointerId); orb.style.cursor = 'grabbing'; });
       orb.addEventListener('pointermove', function (e) {
@@ -105,6 +131,7 @@
   if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     document.querySelectorAll('.wcard').forEach(function (c) {
       c.addEventListener('pointermove', function (e) {
+        if (off) return;
         var b = c.getBoundingClientRect(), px = (e.clientX - b.left) / b.width, py = (e.clientY - b.top) / b.height;
         c.style.setProperty('--ry', ((px - 0.5) * 7).toFixed(2) + 'deg');
         c.style.setProperty('--rx', ((0.5 - py) * 6).toFixed(2) + 'deg');

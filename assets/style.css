@@ -188,6 +188,14 @@ footer a{color:var(--fg-dim)}
   .hero{grid-template-columns:1fr; gap:10px}
   .orb{order:-1; justify-self:end; width:190px; margin:-14px -6px 0 0}
 }
+/* フッターの「動きを止める」ボタンで止めたとき */
+.motion-off body::before,.motion-off body::after,.motion-off .orb,.motion-off .orb::before{animation-play-state:paused}
+.motion-off.js-motion h1 .ch{animation:none; opacity:1; transform:none; filter:none}
+.motion-off.js-motion .rv{opacity:1; translate:0 0; transition:none}
+.motion-off .wcard{transform:none} .motion-off .wcard::after{display:none}
+.motion-toggle{display:inline-block; margin-top:14px; padding:4px 12px; font:inherit; font-size:12.5px; color:var(--fg-dim);
+  background:transparent; border:1px solid var(--line); border-radius:999px; cursor:pointer}
+.motion-toggle:hover{color:var(--accent); border-color:var(--accent)}
 @media (prefers-reduced-motion:reduce){
   body::before,body::after,.orb,.orb::before{animation:none}
   .js-motion h1 .ch{animation:none; opacity:1; transform:none; filter:none}
