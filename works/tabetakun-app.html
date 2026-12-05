@@ -37,6 +37,58 @@
 <div class="detail-body">
   <div class="wrap">
 
+    <!-- 使う場面の一言（2026-12-05） -->
+    <div class="scene" aria-label="たべたくんを使う場面">
+      <p class="bubble">けさは、どのくらい食べたかな。</p>
+      <p class="bubble bubble-app"><img src="../assets/tabetakun-app.png" alt="" width="36" height="36">98g、185kcal。きのうより 12g 多いです。</p>
+    </div>
+
+    <!-- その場で触れる見本 -->
+    <h2 class="plain demo-h">さわってみてください</h2>
+    <p class="note">アプリの記録画面と同じ動きの見本です。ごはんの名前と数字は架空のものです。</p>
+    <div class="demo-grid">
+
+      <div class="tb-demo">
+        <p class="demo-label">グラムを入れるだけ</p>
+        <div class="tb-total">
+          <p class="tb-nums"><b data-out="g">0</b><span>g</span><b data-out="kcal">0</b><span>kcal</span><em>目安の <b data-out="pct">0</b>%</em></p>
+          <div class="tb-bar"><i></i></div>
+        </div>
+        <div class="tb-row" data-kcal="130">
+          <span class="tb-name">腎臓ケア ウェット（チキン）</span>
+          <label><input type="text" inputmode="decimal" maxlength="3" aria-label="腎臓ケア ウェット（チキン）のグラム"><span>g</span></label>
+          <button type="button" data-usual="40">いつもの 40g</button>
+        </div>
+        <div class="tb-row" data-kcal="130">
+          <span class="tb-name">腎臓ケア ウェット（さかな）</span>
+          <label><input type="text" inputmode="decimal" maxlength="3" aria-label="腎臓ケア ウェット（さかな）のグラム"><span>g</span></label>
+          <button type="button" data-usual="36">いつもの 36g</button>
+        </div>
+        <div class="tb-row" data-kcal="392">
+          <span class="tb-name">腎臓ケア ドライ</span>
+          <label><input type="text" inputmode="decimal" maxlength="3" aria-label="腎臓ケア ドライのグラム"><span>g</span></label>
+          <button type="button" data-usual="22">いつもの 22g</button>
+        </div>
+        <p class="tb-msg" role="status"></p>
+        <button type="button" class="tb-reset">からにする</button>
+      </div>
+
+      <div class="vo-demo">
+        <p class="demo-label">話すだけでも入ります（音声で入力）</p>
+        <p class="vo-say" aria-live="polite">ボタンを押すと、見本の文が流れます。</p>
+        <button type="button" class="vo-go">話してみる（見本）</button>
+        <ul class="vo-list">
+          <li class="vo-item"><span>ごはん</span>ウェット（チキン）40g</li>
+          <li class="vo-item"><span>ごはん</span>ドライ 20g<small>言い直しは、あとの数字を採ります</small></li>
+          <li class="vo-item"><span>トイレ</span>うんち 1 回</li>
+          <li class="vo-item"><span>体重</span>4.5kg</li>
+          <li class="vo-item"><span>メモ</span>よく鳴いていた</li>
+        </ul>
+        <p class="videonote">実際のアプリでは、入れる前に数字とメモをその場で直せます。音声で入力は日本語のみです。</p>
+      </div>
+
+    </div>
+
     <!-- スマホの縦長スクショ3枚。パソコンでは横に並び、狭い画面では縦に積まれる -->
     <div class="work" style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start">
       <figure style="flex:1 1 200px;max-width:300px;margin:0">
@@ -58,8 +110,11 @@
     <h2 class="plain">できること</h2>
     <ul class="points">
       <li>ごはんを選んでグラムを入れるだけで記録できます。カロリーと、1 日の目安に対する割合はその場で計算します</li>
+      <li>「いつもの量」を押せば、数字を打たずに記録できます</li>
+      <li>「音声で入力」を押して話すと、ごはんの量、トイレ、体重、メモに分けて入ります（日本語のみ）。声を文字にするのは iPhone の中で、音声は送りません</li>
       <li>ごはんの登録は、パッケージのバーコードを読むだけ。辞書に無い商品は、成分表をカメラで読み取ってカロリーを登録できます</li>
       <li>うんち、おしっこ、体重、皮下点滴、薬も同じ画面で記録できます</li>
+      <li>写真を記録に付けられます。病院の領収書を撮ると、合計を読み取って月ごとの費用をまとめます</li>
       <li>カロリー・食べた量・体重の移り変わりをグラフで見返せます（2 週間・30 日・90 日）</li>
       <li>「獣医さんに見せる 1 枚」を押すと、期間のまとめと日ごとの表を PDF にして、そのまま送れます</li>
       <li>ねこといぬは、年齢と体重から 1 日に必要なカロリーの目安を計算できます（そのほかの動物は、獣医さんから聞いた目安を手で入れます）</li>
@@ -137,6 +192,7 @@
 </script>
 <!-- End Cloudflare Web Analytics -->
 <script src="/assets/motion.js?v=20261205b" defer></script>
+<script src="/assets/demo-tabetakun.js?v=20261205" defer></script>
 <script src="/assets/track.js" defer></script>
 </body>
 </html>

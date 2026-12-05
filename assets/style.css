@@ -195,6 +195,57 @@ footer a{color:var(--fg-dim)}
   .hero{grid-template-columns:1fr; gap:10px}
   .orb{order:-1; justify-self:end; width:190px; margin:-14px -6px 0 0}
 }
+
+/* ===== アプリ紹介ページ：使う場面の吹き出しと、その場で触れる見本（2026-12-05） ===== */
+.scene{display:flex; flex-direction:column; gap:12px; margin:0 0 34px; max-width:520px}
+.bubble{position:relative; margin:0; padding:12px 18px; border-radius:20px; font-size:16px; font-weight:600; line-height:1.6;
+  background:#fff; color:var(--fg); box-shadow:var(--shadow); align-self:flex-start}
+.bubble::after{content:""; position:absolute; left:22px; bottom:-7px; width:16px; height:16px; background:inherit; transform:rotate(45deg); border-radius:3px}
+.bubble-app{align-self:flex-end; background:#1f2a44; color:#fff; display:flex; align-items:center; gap:10px}
+.bubble-app::after{left:auto; right:26px}
+.bubble-app img{border-radius:9px; flex:none}
+.demo-h{margin-top:0 !important}
+.demo-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); gap:20px; margin:0 0 40px; align-items:start}
+.tb-demo,.vo-demo{background:var(--bg-card); border:1px solid rgba(255,255,255,.85); border-radius:18px; padding:20px; box-shadow:var(--shadow)}
+.demo-label{margin:0 0 14px; font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--accent)}
+.tb-total{background:#fff; border-radius:14px; padding:12px 16px 14px; margin-bottom:12px}
+.tb-nums{margin:0 0 8px; display:flex; flex-wrap:wrap; align-items:baseline; gap:3px; font-variant-numeric:tabular-nums}
+.tb-nums b{font-size:28px; line-height:1.2; font-weight:700}
+.tb-nums span{font-size:13px; color:var(--fg-dim); margin-right:12px}
+.tb-nums em{margin-left:auto; white-space:nowrap; font-style:normal; font-size:13px; color:var(--fg-mid)}
+.tb-nums em b{font-size:17px}
+.tb-bar{height:8px; border-radius:99px; background:var(--chip); overflow:hidden}
+.tb-bar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#ffb38a,#e8663f); transition:width .45s cubic-bezier(.2,.8,.2,1), background .3s}
+.tb-full .tb-bar i{background:linear-gradient(90deg,#8ad9b0,#2fa772)}
+.tb-row{display:grid; grid-template-columns:1fr auto; gap:6px 10px; align-items:center; padding:10px 0; border-top:1px solid var(--line)}
+.tb-name{grid-column:1 / -1; font-size:14px; font-weight:600}
+.tb-row label{display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:0 12px; height:42px}
+.tb-row label:focus-within{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+.tb-row input{border:0; outline:0; background:transparent; font:inherit; font-size:18px; font-weight:700; width:100%; min-width:0; color:var(--fg); font-variant-numeric:tabular-nums}
+.tb-row label span{font-size:13px; color:var(--fg-dim)}
+.tb-row button{height:42px; padding:0 14px; border-radius:10px; border:0; cursor:pointer; font:inherit; font-size:14px; font-weight:700; white-space:nowrap;
+  color:var(--accent); background:var(--accent-soft); transition:transform .12s, background .15s}
+.tb-row button:hover{background:rgba(216,65,43,.16)} .tb-row button:active{transform:scale(.96)}
+.tb-demo:not(.tb-touched) .tb-row:first-of-type button{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(216,65,43,.35)} 60%{box-shadow:0 0 0 9px rgba(216,65,43,0)}}
+.tb-pop label{animation:pop .35s ease-out}
+@keyframes pop{40%{transform:scale(1.06)}}
+.tb-msg{margin:10px 0 8px; font-size:13.5px; color:var(--fg-mid); min-height:1.85em}
+.tb-reset{border:0; background:none; padding:0; font:inherit; font-size:12.5px; color:var(--fg-dim); text-decoration:underline; cursor:pointer}
+.vo-say{margin:0 0 14px; padding:14px 16px; min-height:7.6em; background:#fff; border-radius:14px; font-size:15px; line-height:1.75; color:var(--fg-mid)}
+.vo-talking .vo-say,.vo-done .vo-say{color:var(--fg)}
+.vo-talking .vo-say::after{content:""; display:inline-block; width:2px; height:1.05em; margin-left:2px; vertical-align:-.15em; background:var(--accent); animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.vo-go{height:44px; padding:0 20px; border-radius:99px; border:0; cursor:pointer; font:inherit; font-size:14.5px; font-weight:700; color:#fff; background:var(--accent)}
+.vo-go:disabled{opacity:.75; cursor:default}
+.vo-list{list-style:none; margin:14px 0 12px; padding:0; display:grid; gap:6px}
+.vo-item{display:grid; grid-template-columns:4.2em 1fr; gap:0 10px; align-items:baseline; padding:8px 12px; border-radius:10px; background:#fff; font-size:14.5px; font-weight:600;
+  opacity:.28; translate:0 6px; transition:opacity .4s, translate .4s cubic-bezier(.2,.8,.2,1)}
+.vo-item.in{opacity:1; translate:0 0}
+.vo-item span{font-size:12px; font-weight:700; color:var(--accent)}
+.vo-item small{grid-column:2; font-size:12px; font-weight:400; color:var(--fg-dim)}
+.motion-off .tb-demo .tb-row button,.motion-off .tb-pop label{animation:none}
+
 /* フッターの「動きを止める」ボタンで止めたとき */
 .motion-off body::before,.motion-off body::after,.motion-off .orb,.motion-off .orb::before{animation-play-state:paused}
 .motion-off.js-motion h1 .ch{animation:none; opacity:1; transform:none; filter:none}
@@ -208,6 +259,7 @@ footer a{color:var(--fg-dim)}
   .js-motion h1 .ch{animation:none; opacity:1; transform:none; filter:none}
   .js-motion .rv{opacity:1; translate:0 0}
   .wcard{transform:none} .wcard.sheen::after{animation:none}
+  .tb-demo .tb-row button,.tb-pop label,.vo-talking .vo-say::after{animation:none !important}
 }
 
 @media (max-width:600px){
