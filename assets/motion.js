@@ -46,7 +46,8 @@
   // ---- 透明な球：アイコンを球面に並べて回す ----
   var orb = document.querySelector('.orb');
   if (orb) {
-    var imgs = Array.prototype.slice.call(orb.querySelectorAll('img'));
+    var imgs = Array.prototype.slice.call(orb.querySelectorAll('a'));
+    var tip = orb.querySelector('.orb-tip'), hold = null, moved = 0;
     var n = imgs.length, pts = [];
     for (var k = 0; k < n; k++) {            // 球面にほぼ均等に置く
       var y = 1 - (k + 0.5) * 2 / n, r = Math.sqrt(1 - y * y), a = k * 2.399963;
@@ -63,32 +64,48 @@
         var im = imgs[k];
         im.style.transform = 'translate(' + (x * R).toFixed(1) + 'px,' + (y2 * R).toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
         im.style.opacity = (0.55 + 0.45 * (z2 + 1) / 2).toFixed(2);
-        im.style.zIndex = Math.round(z2 * 10) + 10;
+        im.style.zIndex = im === hold ? 99 : Math.round(z2 * 10) + 10;
+        if (im === hold) im.style.opacity = 1;
       }
     }
     function tick(t) {
       var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
       if (off) { running = false; return; }
-      if (!drag) { rotY += vel * dt; vel += (0.35 * (vel < 0 ? -1 : 1) - vel) * dt * 0.8; }
+      if (hold && !drag) { vel += (0 - vel) * Math.min(1, dt * 10); rotY += vel * dt; }
+      else if (!drag) { rotY += vel * dt; vel += (0.35 * (vel < 0 ? -1 : 1) - vel) * dt * 0.8; }
       rotX += (tiltT - rotX) * Math.min(1, dt * 4);
       draw();
       requestAnimationFrame(tick);
     }
+    imgs.forEach(function (a) {
+      var on = function () { hold = a; if (tip) { tip.textContent = a.dataset.name + ' のページへ →'; tip.classList.add('on'); } draw(); };
+      var out = function () { if (hold === a) hold = null; if (tip) tip.classList.remove('on'); draw(); };
+      a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') on(); });
+      a.addEventListener('pointerleave', out);
+      a.addEventListener('focus', on); a.addEventListener('blur', out);
+    });
     draw();
     var running = false;
     resume = function () { if (!running && !osReduce) { running = true; last = 0; requestAnimationFrame(tick); } };
     if (!osReduce) {
       if (!off) resume();
-      // つかんで回せる
-      orb.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, t: e.timeStamp }; orb.setPointerCapture(e.pointerId); orb.style.cursor = 'grabbing'; });
+      // つかんで回せる（少し動かしてから回転が始まる。動かさずに離せばリンクとして開く）
+      orb.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, t: e.timeStamp, id: e.pointerId, on: false }; moved = 0; });
       orb.addEventListener('pointermove', function (e) {
         if (!drag) return;
         var dx = e.clientX - drag.x, dtm = Math.max(1, e.timeStamp - drag.t);
+        moved += Math.abs(dx);
+        if (!drag.on) {
+          if (moved < 6) return;
+          drag.on = true; orb.style.cursor = 'grabbing';
+          try { orb.setPointerCapture(drag.id); } catch (err) {}
+        }
         rotY += dx * 0.012; vel = Math.max(-6, Math.min(6, dx / dtm * 12));
         drag.x = e.clientX; drag.t = e.timeStamp;
       });
-      var end = function () { drag = null; orb.style.cursor = ''; };
+      var end = function () { if (drag && !drag.on) drag = null; else if (drag) { drag = null; orb.style.cursor = ''; } };
       orb.addEventListener('pointerup', end); orb.addEventListener('pointercancel', end);
+      orb.addEventListener('click', function (e) { if (moved >= 6) { e.preventDefault(); moved = 0; } }, true);
       // マウスの位置で少し傾く
       var header = orb.closest('header');
       header.addEventListener('pointermove', function (e) {
