@@ -20,7 +20,8 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=20260819">
+<script>document.documentElement.classList.add("js-motion")</script>
+<link rel="stylesheet" href="assets/style.css?v=20261205">
 <script>
 // ページ分割前の古いリンク（nishira.jp/#inhouse など）を新しいページへ案内する
 (function(){
@@ -35,8 +36,13 @@
 
 <header id="top">
   <div class="wrap">
-    <p class="brand">NISHIRA</p>
-    <h1>現場の困りごとを、AI 使って動くツールにしています。</h1>
+    <div class="hero">
+      <div class="hero-text">
+        <p class="brand">NISHIRA</p>
+        <h1>現場の困りごとを、AI 使って動くツールにしています。</h1>
+      </div>
+      <div class="orb" aria-hidden="true"><img src="assets/mamorukun.png" alt="" draggable="false"><img src="assets/smartshot.png" alt="" draggable="false"><img src="assets/osamukun.png" alt="" draggable="false"><img src="assets/unagasukun.png" alt="" draggable="false"><img src="assets/matomerukun.png" alt="" draggable="false"><img src="assets/hitorigoto.png" alt="" draggable="false"><img src="assets/tabetakun-app.png" alt="" draggable="false"></div>
+    </div>
     <p class="lede">Google Workspace 管理・ヘルプデスクの現場で10年以上働いています。業務では Gemini を使って Google Apps Script の内製ツールや AI アシスタントを作り、日々の仕事に役立てています。</p>
     <p class="lede">プライベートではこんな機能が欲しいなと思ったら Chrome 拡張機能やデスクトップアプリを作って自分で使いつつ公開しています。何を作るかを決めるところから Claude Code を中心に AI と相談しながら一人で進めています。</p>
     <p class="lede">重要視しているのは使いやすさです。作ったあとに使用感を確認して、不便に感じる箇所を直して便利に使えるようにするということに重きを置いています。公開中の拡張機能は6本です。</p>
@@ -345,6 +351,7 @@
 })();
 </script>
 <!-- End Cloudflare Web Analytics -->
+<script src="/assets/motion.js?v=20261205" defer></script>
 <script src="/assets/track.js" defer></script>
 </body>
 </html>
